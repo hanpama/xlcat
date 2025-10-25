@@ -1,0 +1,68 @@
+xlcat - print Excel files
+
+SYNOPSIS
+       xlcat [OPTIONS] FILE
+
+DESCRIPTION
+       xlcat prints Excel file contents to standard output. By default,
+       prints the first 10 rows of the first sheet in a human-readable
+       table format.
+
+OPTIONS
+       -l, --list-sheets
+              List all sheet names and exit
+              Output format follows --format option
+
+       -s, --sheet SHEET
+              Select sheet by name or 1-based index (default: 1)
+
+       -n, --rows N
+              Number of rows to display (default: 10)
+              Use 0 for all rows
+
+       -r, --range RANGE
+              Cell range to display (e.g., A1:D10)
+              Overrides --rows
+
+       -f, --format FORMAT
+              Output format: table, csv, tsv, json (default: table)
+              json outputs: {"data": [[...]]}
+              With --list-sheets: {"sheets": ["Sheet1", "Sheet2"]}
+
+       -h, --help
+              Display this help and exit
+
+EXAMPLES
+       xlcat data.xlsx -l
+              List all sheet names
+
+       xlcat data.xlsx -l -f json
+              List sheets as JSON array
+
+       xlcat data.xlsx
+              Display first 10 rows of first sheet
+
+       xlcat data.xlsx -s 2
+              Display first 10 rows of second sheet
+
+       xlcat data.xlsx -s "Sales Data"
+              Display sheet by name
+
+       xlcat data.xlsx -r B2:D5 -f csv
+              Display specific range as CSV
+
+       xlcat data.xlsx -n 0 -f json
+              Export all rows as JSON
+
+EXIT STATUS
+       0      Success
+       1      File not found
+       2      Sheet not found
+       3      Invalid range
+       4      Parse error
+
+NOTES
+       - Formulas are evaluated to their values by default
+       - Dates are formatted as YYYY-MM-DD
+       - Merged cells are expanded to fill all cells
+       - Empty cells appear as empty strings in csv/tsv, null in json

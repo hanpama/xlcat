@@ -1,0 +1,24 @@
+# Binaries
+xlcat
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test files
+test_data.xlsx
+*.xlsx
+*.xls
+
+# Go
+*.test
+*.out
+vendor/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
